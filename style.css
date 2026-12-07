@@ -1,0 +1,102 @@
+/* IOI Control website. The look of the IOI Gate app: style "Signal Chip", theme Blue, font Cairo (SIL Open Font License, fonts/OFL.txt). */
+@font-face { font-family: "Cairo"; src: url("fonts/cairo-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Cairo"; src: url("fonts/cairo-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Cairo"; src: url("fonts/cairo-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Cairo"; src: url("fonts/cairo-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+:root {
+  --primary: #0B57D0;
+  --container: #D3E3FD;
+  --on-container: #041E49;
+  --text: #1C1B1F;
+  --muted: #4A4A55;
+  --page: #F7F7F8;
+  --card: #FFFFFF;
+  --line: #DCDCE0;
+  --ok: #146C2E;
+  --radius: 20px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+a { color: var(--primary); }
+a:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 6px; }
+img { max-width: 100%; display: block; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+/* top bar */
+.top { background: var(--card); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 20px; letter-spacing: 0.2px; }
+.brand img { width: 40px; height: 40px; border-radius: 10px; }
+.nav { display: flex; align-items: center; gap: 18px; font-weight: 600; font-size: 15px; }
+.nav a { text-decoration: none; color: var(--muted); }
+.nav a:hover { color: var(--primary); }
+.nav .lang { color: var(--primary); border: 1.5px solid var(--primary); border-radius: 999px; padding: 4px 14px; }
+@media (max-width: 640px) { .nav .hide-small { display: none; } }
+
+/* hero */
+.hero { background: var(--primary); color: #FFFFFF; }
+.hero .wrap { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; padding-top: 64px; padding-bottom: 64px; }
+.hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.2; margin: 0 0 16px; font-weight: 800; }
+.hero p { font-size: clamp(17px, 2.2vw, 20px); margin: 0; max-width: 34em; color: #FFFFFF; }
+.hero .mark { width: 180px; height: 180px; border-radius: 40px; box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.18); }
+@media (max-width: 720px) {
+  .hero .wrap { grid-template-columns: 1fr; padding-top: 44px; padding-bottom: 44px; }
+  .hero .mark { width: 96px; height: 96px; border-radius: 22px; order: -1; }
+}
+
+/* sections */
+section { padding: 56px 0; }
+section + section { padding-top: 8px; }
+h2 { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.25; margin: 0 0 18px; font-weight: 800; }
+h3 { font-size: 19px; margin: 0 0 6px; font-weight: 700; }
+.lead { color: var(--muted); max-width: 46em; margin: 0 0 22px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 820px) { .cards { grid-template-columns: 1fr; } }
+.card p { margin: 0; color: var(--muted); }
+.chip { display: inline-block; background: var(--container); color: var(--on-container); font-weight: 700; font-size: 14px; border-radius: 999px; padding: 3px 12px; margin-bottom: 10px; }
+
+/* product */
+.product { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; align-items: start; }
+@media (max-width: 820px) { .product { grid-template-columns: 1fr; } }
+.features { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.features li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
+.features svg { width: 24px; height: 24px; margin-top: 3px; }
+.features strong { display: block; }
+.features span { color: var(--muted); }
+
+table.plans { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: 16px; }
+.plans th, .plans td { padding: 14px 16px; text-align: start; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.plans tbody tr:last-child th, .plans tbody tr:last-child td { border-bottom: 0; }
+.plans thead th { background: var(--container); color: var(--on-container); font-weight: 800; }
+.plans td.c, .plans th.c { text-align: center; width: 24%; }
+.plans .yes svg { width: 22px; height: 22px; display: inline-block; vertical-align: middle; }
+.plans .no { color: var(--muted); }
+.note { color: var(--muted); font-size: 15px; margin: 12px 4px 0; }
+.soon { margin-top: 20px; background: var(--container); color: var(--on-container); border-radius: var(--radius); padding: 16px 20px; font-weight: 600; }
+
+/* contact */
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 720px) { .contact { grid-template-columns: 1fr; } }
+.contact .big { font-size: 20px; font-weight: 700; word-break: break-word; }
+address { font-style: normal; }
+
+/* footer */
+footer { border-top: 1px solid var(--line); background: var(--card); margin-top: 40px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding-top: 22px; padding-bottom: 22px; color: var(--muted); font-size: 14px; }
+footer a { color: var(--muted); }
+
+/* right-to-left (Arabic) */
+[dir="rtl"] body { font-size: 18px; }
+/* Latin names inside Arabic text keep their own order (brand names, the legal name, store names, the email) */
+[dir="rtl"] [dir="ltr"] { unicode-bidi: isolate; }
