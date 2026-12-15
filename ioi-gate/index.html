@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IOI Gate: plans and features | IOI Control</title>
+<meta name="description" content="IOI Gate plans and features: Bluetooth and internet gate control, shared keys, two gates from one controller, live gate status and an activity list.">
+<link rel="canonical" href="https://ioicontrol.com/ioi-gate/">
+<link rel="alternate" hreflang="en" href="https://ioicontrol.com/ioi-gate/">
+<link rel="alternate" hreflang="ar" href="https://ioicontrol.com/ar/ioi-gate/">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta name="theme-color" content="#0B57D0">
+<meta property="og:title" content="IOI Gate">
+<meta property="og:description" content="Open your gate from your phone, and decide who else can.">
+<meta property="og:image" content="https://ioicontrol.com/img/ioi-gate-512.png">
+<meta property="og:url" content="https://ioicontrol.com/ioi-gate/">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bt" viewBox="0 0 24 24"><path d="M7 7.5l10 9-5 4.5V3l5 4.5-10 9"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4.5"/><path d="M11.3 12.2L20 3.5M17 6.5l2.5 2.5M14.5 9l2 2"/></symbol>
+  <symbol id="i-key-off" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4.5"/><path d="M11.3 12.2L20 3.5M17 6.5l2.5 2.5M3 3l18 18"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.1.7 3.5 2.8 3.5 5.7"/></symbol>
+  <symbol id="i-gates" viewBox="0 0 24 24"><rect x="3" y="6" width="8" height="14" rx="1"/><rect x="13" y="6" width="8" height="14" rx="1"/><path d="M5.7 9v8M8.3 9v8M15.7 9v8M18.3 9v8"/></symbol>
+  <symbol id="i-boxes" viewBox="0 0 24 24"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2"/><circle cx="9.5" cy="14.5" r="2"/></symbol>
+  <symbol id="i-sensor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8 8a5.6 5.6 0 0 0 0 8M16 8a5.6 5.6 0 0 1 0 8M5 5a9.9 9.9 0 0 0 0 14M19 5a9.9 9.9 0 0 1 0 14"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5M3.5 3.5v5h5M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.6"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 5c.5 3 2.6 5.6 5.5 7M11 5c-.6 3.5-3 6.6-6.5 8.5M13 21l4-10 4 10M14.5 17.5h5"/></symbol>
+  <symbol id="i-yes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#146C2E" stroke="none"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../img/ioi-gate-192.png" alt="" width="40" height="40">IOI Control</a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-small" href="./" aria-current="page">IOI Gate</a>
+      <a class="hide-small" href="../#about">About us</a>
+      <a class="hide-small" href="../#contact">Contact</a>
+      <a class="lang" href="../ar/ioi-gate/" hreflang="ar" lang="ar">العربية</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="p-hero">
+  <div class="wrap">
+    <div>
+      <span class="chip">Smart gate control</span>
+      <h1>IOI Gate</h1>
+      <p>Open and close your gate from your phone, and decide who else can. The controller connects to your existing gate motor.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#plans">Compare plans</a>
+        <a class="btn btn-tint" href="#features">See all features</a>
+      </div>
+    </div>
+    <div class="p-visual">
+      <div class="waves blue" aria-hidden="true"><i></i><i></i><i></i></div>
+      <img class="box" src="../img/ioi-controller.webp" alt="Illustration of the IOI Gate controller" width="900" height="912">
+      <div class="phone"><div class="screen"><img src="../img/app/app-home.webp" alt="The IOI Gate app with two gate buttons, Garage and House, on one controller" width="738" height="1450"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section white" id="plans">
+  <div class="wrap">
+    <h2>Plans</h2>
+    <p class="lead">Both plans open your gate by Bluetooth and over the internet. Premium adds the gate sensor, a second gate and the activity list.</p>
+    <div class="table-wrap">
+      <table class="plans">
+        <thead>
+          <tr><th scope="col">Feature</th><th scope="col">Basic</th><th scope="col" class="premium">Premium</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Keys per controller</th><td class="num">up to 33</td><td class="num premium">up to 99</td></tr>
+          <tr><th scope="row">Open and close by Bluetooth, no internet needed</th><td class="yes"><svg role="img" aria-label="Included"><use href="#i-yes"/></svg></td><td class="yes premium"><svg role="img" aria-label="Included"><use href="#i-yes"/></svg></td></tr>
+          <tr><th scope="row">Open and close from anywhere over the internet</th><td class="yes"><svg role="img" aria-label="Included"><use href="#i-yes"/></svg></td><td class="yes premium"><svg role="img" aria-label="Included"><use href="#i-yes"/></svg></td></tr>
+          <tr><th scope="row">Share keys and deactivate them</th><td class="yes"><svg role="img" aria-label="Included"><use href="#i-yes"/></svg></td><td class="yes premium"><svg role="img" aria-label="Included"><use href="#i-yes"/></svg></td></tr>
+          <tr><th scope="row">Add and manage more than one controller</th><td class="yes"><svg role="img" aria-label="Included"><use href="#i-yes"/></svg></td><td class="yes premium"><svg role="img" aria-label="Included"><use href="#i-yes"/></svg></td></tr>
+          <tr><th scope="row">Gate sensor: live open or closed status</th><td class="no"><span aria-hidden="true">–</span><span class="sr">Not included</span></td><td class="yes premium"><svg role="img" aria-label="Included"><use href="#i-yes"/></svg></td></tr>
+          <tr><th scope="row">Two gates from one controller</th><td class="no"><span aria-hidden="true">–</span><span class="sr">Not included</span></td><td class="yes premium"><svg role="img" aria-label="Included"><use href="#i-yes"/></svg></td></tr>
+          <tr><th scope="row">Activity list for the last 7 days</th><td class="no"><span aria-hidden="true">–</span><span class="sr">Not included</span></td><td class="yes premium"><svg role="img" aria-label="Included"><use href="#i-yes"/></svg></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Already on Basic? Ask us about upgrading to Premium.</p>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    <h2>Everything IOI Gate does</h2>
+    <p class="lead">One app for every gate you control, and everyone you let in.</p>
+    <ul class="feature-grid">
+      <li><div class="ico-box"><svg class="ico"><use href="#i-bt"/></svg></div><h3>Open nearby by Bluetooth</h3><p>Open and close the gate from your phone without the internet.</p></li>
+      <li><div class="ico-box"><svg class="ico"><use href="#i-globe"/></svg></div><h3>Open from anywhere</h3><p>Use the internet to open and close the gate when you're away.</p></li>
+      <li><div class="ico-box"><svg class="ico"><use href="#i-key"/></svg></div><h3>Share keys</h3><p>Give a key to family, staff or visitors, straight from the app.</p></li>
+      <li><div class="ico-box"><svg class="ico"><use href="#i-key-off"/></svg></div><h3>Deactivate keys</h3><p>Take a key back at any time, right from the app.</p></li>
+      <li><div class="ico-box"><svg class="ico"><use href="#i-gates"/></svg></div><h3>Two gates, one controller <span class="tag">Premium</span></h3><p>Control two gates from one controller, each with its own button and name.</p></li>
+      <li><div class="ico-box"><svg class="ico"><use href="#i-boxes"/></svg></div><h3>More than one controller</h3><p>Add and manage several controllers, for example home, office and farm.</p></li>
+      <li><div class="ico-box"><svg class="ico"><use href="#i-people"/></svg></div><h3>More than one key</h3><p>Add and manage many keys for each controller.</p></li>
+      <li><div class="ico-box"><svg class="ico"><use href="#i-sensor"/></svg></div><h3>Live gate status <span class="tag">Premium</span></h3><p>Connect a gate sensor and see if the gate is open or closed.</p></li>
+      <li><div class="ico-box"><svg class="ico"><use href="#i-history"/></svg></div><h3>Activity list <span class="tag">Premium</span></h3><p>See which key operated each gate, when, and how.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section white">
+  <div class="wrap">
+    <h2>In the app</h2>
+    <p class="lead">Simple screens, in English and Arabic.</p>
+
+    <div class="show">
+      <div class="show-media photo">
+        <img class="bg" src="../img/photos/dubai-villa-800.webp" srcset="../img/photos/dubai-villa-800.webp 800w, ../img/photos/dubai-villa-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 540px" alt="" width="1600" height="900" loading="lazy">
+        <div class="phone"><div class="screen"><img src="../img/app/app-home.webp" alt="The IOI Gate app with two gate buttons, Garage and House" width="738" height="1450" loading="lazy"></div></div>
+      </div>
+      <div class="show-text">
+        <h3>A button for every gate</h3>
+        <p>Each controller gets its own card. With two gates, each one has its own big button and name, like Garage and House.</p>
+        <p>Hold a button to send the command.</p>
+      </div>
+    </div>
+
+    <div class="show">
+      <div class="show-media photo">
+        <img class="bg" src="../img/photos/driveway-gate-800.webp" srcset="../img/photos/driveway-gate-800.webp 800w, ../img/photos/driveway-gate-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 540px" alt="" width="1600" height="1067" loading="lazy">
+        <div class="phone"><div class="screen"><img src="../img/app/app-controller.webp" alt="The IOI Gate app showing a command accepted over the internet" width="738" height="1450" loading="lazy"></div></div>
+      </div>
+      <div class="show-text">
+        <h3>Near or far, you know it worked</h3>
+        <p>The app shows whether you're in Bluetooth range or using the internet, and confirms each command with the time it was accepted.</p>
+      </div>
+    </div>
+
+    <div class="show">
+      <div class="show-media">
+        <div class="phone"><div class="screen"><img src="../img/app/app-settings.webp" alt="Controller settings in the IOI Gate app: internet mode, keys, activity, two gates, gate sensor and gate names" width="738" height="1450" loading="lazy"></div></div>
+      </div>
+      <div class="show-text">
+        <h3>Set up each controller your way</h3>
+        <p>Turn on internet mode, manage keys, switch on two gates, set up the gate sensor and name each gate, all from one settings screen.</p>
+      </div>
+    </div>
+
+    <div class="show">
+      <div class="show-media photo">
+        <img class="bg" src="../img/photos/villa-gate-800.webp" srcset="../img/photos/villa-gate-800.webp 800w, ../img/photos/villa-gate-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 540px" alt="" width="1600" height="1067" loading="lazy">
+        <div class="phone"><div class="screen"><img src="../img/app/app-activity.webp" alt="The Premium activity list in the IOI Gate app" width="738" height="1450" loading="lazy"></div></div>
+      </div>
+      <div class="show-text">
+        <span class="tag">Premium</span>
+        <h3 style="margin-top:10px">See who used the gate</h3>
+        <p>The activity list shows which key operated each gate, when, and whether it was by Bluetooth or the internet. It keeps the last 7 days.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="privacy">
+      <svg class="ico"><use href="#i-shield"/></svg>
+      <div>
+        <h2>Private by design</h2>
+        <p>No account, no ads, no tracking. We don't store IP addresses. Technical logs are deleted after 30 days, and Premium activity is kept for 7 days.</p>
+      </div>
+      <a class="btn btn-light" href="https://privacy.ioicontrol.com">Read the privacy policy</a>
+    </div>
+  </div>
+</section>
+
+<section class="section white cta">
+  <div class="wrap">
+    <h2>Want IOI Gate on your gate?</h2>
+    <p>Email us and we'll help you choose the right plan.</p>
+    <div class="actions"><a class="btn btn-primary" href="mailto:info@ioicontrol.com">Email info@ioicontrol.com</a></div>
+    <div class="soon">The IOI Gate app is coming soon to Google Play and the App Store.</div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 BAWABAT AL SHARQ AUTOMATIC DOORS TR L.L.C.S.P (East Gate Automation)</span>
+    <span><a href="https://privacy.ioicontrol.com">Privacy policy</a> · <a href="../ar/ioi-gate/" hreflang="ar" lang="ar">العربية</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
